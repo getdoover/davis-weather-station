@@ -1,51 +1,141 @@
 {
     "davis_weather_station": {
         "name": "davis_weather_station",
-        "display_name": "davis-weather-station",
-        "type": "DEV",
+        "display_name": "Davis Weather Station",
+        "type": "PRO",
         "visibility": "PUB",
         "allow_many": true,
         "description": "Uses the Davis Weather API to populate information inside the Doover Web interface. Config defines which devices are connected.",
         "long_description": "README.md",
         "depends_on": [],
-        "owner_org_key": "FIX-ME",
-        "image_name": "ghcr.io/getdoover/davis-weather-station:main",
-        "container_registry_profile_key": "FIX-ME",
-        "build_args": "--platform linux/amd64,linux/arm64",
+        "handler": "src.davis_weather_station.handler",
+        "lambda_config": {
+            "Runtime": "python3.13",
+            "Timeout": 300,
+            "MemorySize": 128,
+            "Handler": "src.davis_weather_station.handler"
+        },
+        "organisation_id": null,
+        "key": null,
+        "owner_org_id": null,
+        "code_repo_id": null,
+        "container_registry_profile_id": null,
+        "repo_branch": "main",
+        "image_name": null,
+        "icon_url": "https://raw.githubusercontent.com/getdoover/davis-weather-station/main/assets/icon.png",
+        "staging_config": {},
+        "export_config_command": null,
+        "run_command": null,
+        "lambda_arn": null,
         "config_schema": {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "$id": "",
             "title": "Application Config",
             "type": "object",
             "properties": {
-                "digital_outputs_enabled": {
-                    "title": "Digital Outputs Enabled",
-                    "x-name": "digital_outputs_enabled",
-                    "x-hidden": false,
-                    "type": "boolean",
-                    "default": true
-                },
-                "a_funny_message": {
-                    "title": "A Funny Message",
-                    "x-name": "a_funny_message",
-                    "x-hidden": false,
-                    "type": "string"
-                },
-                "simulator_app_key": {
-                    "format": "doover-application",
-                    "title": "Simulator App Key",
-                    "x-name": "simulator_app_key",
+                "api_key": {
+                    "title": "API Key",
+                    "x-name": "api_key",
                     "x-hidden": false,
                     "type": "string",
-                    "description": "The app key for the simulator"
+                    "x-required": true,
+                    "description": "WeatherLink v2 API Key",
+                    "x-position": 0
+                },
+                "api_secret": {
+                    "title": "API Secret",
+                    "x-name": "api_secret",
+                    "x-hidden": false,
+                    "type": "string",
+                    "x-required": true,
+                    "description": "WeatherLink v2 API Secret",
+                    "x-position": 1
+                },
+                "station_id": {
+                    "title": "Station ID",
+                    "x-name": "station_id",
+                    "x-hidden": false,
+                    "type": "string",
+                    "x-required": true,
+                    "description": "Station ID to poll (integer or UUID format)",
+                    "x-position": 2
+                },
+                "poll_interval": {
+                    "enum": [
+                        "rate(1 minutes)",
+                        "rate(5 minutes)",
+                        "rate(10 minutes)",
+                        "rate(15 minutes)",
+                        "rate(30 minutes)",
+                        "rate(1 hours)"
+                    ],
+                    "title": "Poll Interval",
+                    "x-name": "poll_interval",
+                    "x-hidden": false,
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "x-required": false,
+                    "description": "How often to poll the WeatherLink API",
+                    "default": "rate(5 minutes)",
+                    "x-position": 3
+                },
+                "temperature_unit": {
+                    "enum": [
+                        "fahrenheit",
+                        "celsius"
+                    ],
+                    "title": "Temperature Unit",
+                    "x-name": "temperature_unit",
+                    "x-hidden": false,
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "x-required": false,
+                    "description": "Display unit for temperature values",
+                    "default": "fahrenheit",
+                    "x-position": 4
+                },
+                "dv_proc_subscriptions": {
+                    "title": "Subscription",
+                    "x-name": "dv_proc_subscriptions",
+                    "x-hidden": false,
+                    "type": "array",
+                    "x-required": true,
+                    "description": "A list of channels to subscribe to.",
+                    "x-position": 5,
+                    "items": {
+                        "title": "Channel Subscription",
+                        "x-name": "dv_proc_subscription",
+                        "x-hidden": false,
+                        "type": "string",
+                        "x-required": true,
+                        "description": "The name of the channel to subscribe to"
+                    }
+                },
+                "dv_proc_schedules": {
+                    "title": "Schedule",
+                    "x-name": "dv_proc_schedules",
+                    "x-hidden": false,
+                    "format": "doover-schedule",
+                    "type": "string",
+                    "x-required": true,
+                    "description": "Specify a schedule to run this task.",
+                    "x-position": 6
                 }
             },
             "additionalElements": true,
             "required": [
-                "a_funny_message",
-                "simulator_app_key"
+                "api_key",
+                "api_secret",
+                "station_id",
+                "dv_proc_subscriptions",
+                "dv_proc_schedules"
             ]
         },
-        "organisation_id": "FIX-ME"
+        "id": "145374305633470735",
+        "banner_url": null
     }
 }

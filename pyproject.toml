@@ -1,16 +1,15 @@
 [project]
 name = "davis-weather-station"
 version = "0.1.0"
-description = "Add your description here"
+description = "Uses the Davis WeatherLink v2 API to poll current weather conditions and display data in the Doover Web interface."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
-    "pydoover>=0.4.13",
-    "transitions>=0.9.2",
+    "aiohttp>=3.11.18",
+    "pydoover",
 ]
 
 [project.scripts]
-doover-app-run = "davis_weather_station:main"
 export-config = "davis_weather_station.app_config:export"
 
 [build-system]
@@ -19,10 +18,12 @@ build-backend = "hatchling.build"
 
 [dependency-groups]
 dev = [
-    "aiohttp>=3.11.18",
     "grpcio>=1.71.0",
     "protobuf>=6.30.2",
     "pytest>=8.3.5",
     "pytest-asyncio>=0.26.0",
     "requests>=2.32.3",
 ]
+
+[tool.uv.sources]
+pydoover = { git = "https://github.com/getdoover/pydoover", branch = "doover-2" }

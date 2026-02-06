@@ -1,10 +1,16 @@
-from pydoover.docker import run_app
+from typing import Any
+
+from pydoover.cloud.processor import run_app
 
 from .application import DavisWeatherStationApplication
 from .app_config import DavisWeatherStationConfig
 
-def main():
-    """
-    Run the application.
-    """
-    run_app(DavisWeatherStationApplication(config=DavisWeatherStationConfig()))
+
+def handler(event: dict[str, Any], context):
+    """Lambda handler entry point."""
+    DavisWeatherStationConfig.clear_elements()
+    run_app(
+        DavisWeatherStationApplication(config=DavisWeatherStationConfig()),
+        event,
+        context,
+    )
